@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AKSHAT VISUALS — YouTube Thumbnail &amp; Packaging Strategist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress-bar" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Fixed Scroll-Based 96-Frame Canvas Background -->
+  <div class="bg-canvas-layer" aria-hidden="true">
+    <canvas id="frame-canvas"></canvas>
+    <div class="canvas-scrim" id="canvas-scrim"></div>
+    <div class="canvas-tint" id="canvas-tint"></div>
+    <div class="canvas-grain"></div>
+  </div>
+
+  <!-- Persistent Floating Header (Screenshots 1 & 2) -->
+  <header class="site-header" id="site-header">
+    <div class="container header__inner">
+      <div class="header__brand-group">
+        <a href="#top" class="brand-mark" aria-label="AKSHAT VISUALS Home">
+          <svg class="brand-mark__icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
+              <line x1="16" y1="3" x2="16" y2="29" />
+              <line x1="3" y1="16" x2="29" y2="16" />
+              <line x1="6.8" y1="6.8" x2="25.2" y2="25.2" />
+              <line x1="25.2" y1="6.8" x2="6.8" y2="25.2" />
+            </g>
+            <circle cx="16" cy="16" r="3" fill="currentColor" />
+          </svg>
+          <span class="brand-mark__text">AKSHAT VISUALS</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-open-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="menu-overlay">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <nav class="nav-pill" aria-label="Primary">
+        <a href="#about" class="nav-pill__link"><span class="nav-num">01/</span>About</a>
+        <a href="#works" class="nav-pill__link"><span class="nav-num">02/</span>Works</a>
+        <a href="#contact" class="nav-pill__link"><span class="nav-num">03/</span>Contact</a>
+      </nav>
+
+      <div class="header__actions">
+        <a href="#contact" class="btn btn--orange">
+          <span>Free Concept</span>
+          <span class="btn__circle" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </a>
+
+        <div class="header__socials" aria-label="Quick actions and social links">
+          <a href="#works" class="icon-btn" title="Selected Works" aria-label="View projects grid">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+              <rect x="1.5" y="1.5" width="3.5" height="3.5" rx="0.8" />
+              <rect x="6.25" y="1.5" width="3.5" height="3.5" rx="0.8" />
+              <rect x="11" y="1.5" width="3.5" height="3.5" rx="0.8" />
+              <rect x="1.5" y="6.25" width="3.5" height="3.5" rx="0.8" />
+              <rect x="6.25" y="6.25" width="3.5" height="3.5" rx="0.8" />
+              <rect x="11" y="6.25" width="3.5" height="3.5" rx="0.8" />
+              <rect x="1.5" y="11" width="3.5" height="3.5" rx="0.8" />
+              <rect x="6.25" y="11" width="3.5" height="3.5" rx="0.8" />
+              <rect x="11" y="11" width="3.5" height="3.5" rx="0.8" />
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/akshat.visuals" class="icon-btn icon-btn--white" title="Instagram" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/akshat-verma-a7b943297?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" class="icon-btn" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fullscreen Navigation Overlay -->
+  <div class="menu-overlay" id="menu-overlay" aria-hidden="true">
+    <div class="menu-overlay__top">
+      <span class="brand-mark__text">Robinsweb Studio</span>
+      <button class="icon-btn" id="menu-close-btn" type="button" aria-label="Close menu">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M3 3l10 10M13 3L3 13" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="menu-overlay__nav" aria-label="Fullscreen">
+      <a href="#about" class="menu-overlay__link" data-close-menu><span>01</span>About</a>
+      <a href="#works" class="menu-overlay__link" data-close-menu><span>02</span>Selected Works</a>
+      <a href="#contact" class="menu-overlay__link" data-close-menu><span>03</span>Contact</a>
+    </nav>
+
+    <div class="menu-overlay__foot">
+      <span>AVAILABLE FOR Q1 &amp; Q2 PROJECTS</span>
+      <span>HELLO@ROBINSWEB.STUDIO</span>
+      <span>© 2026 ROBINSWEB</span>
+    </div>
+  </div>
+
+  <!-- Main Foreground Content Over Scrolling Canvas -->
+  <main class="site-content" id="top">
+
+    <!-- ================= HERO (Screenshots 1 & 2 fused) ================= -->
+    <section class="hero" aria-label="Hero">
+      <div class="container hero__grid">
+        <!-- Left Column -->
+        <div class="hero__left">
+          <span class="eyebrow"><span class="eyebrow__dot"></span>YOUTUBE PACKAGING STRATEGIST</span>
+
+          <h2 class="hero__subhead">
+            TURN BORING CLICKS INTO HIGH-RETENTION VIEWS.
+          </h2>
+
+          <p class="hero__desc">
+            I combine viewer psychology, sharp storytelling, and scroll-stopping visuals built to drive higher CTR and long-term channel growth.
+          </p>
+
+          <div class="hero__cta-row">
+            <button class="btn btn--crimson" type="button" data-open-project>Get a Free Concept</button>
+            <a href="#works" class="btn-link">
+              <span>View Case Studies</span>
+              <span aria-hidden="true">↘</span>
+            </a>
+          </div>
+
+          <!-- Dual Stat Cards -->
+          <div class="stat-pair">
+            <article class="stat-card stat-card--light">
+              <div class="stat-card__top">
+                <svg class="stat-card__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2L19.5 6.3V17.7L12 22L4.5 17.7V6.3L12 2ZM12 6.8L8 9.1V14.9L12 17.2L16 14.9V9.1L12 6.8Z" />
+                </svg>
+              </div>
+              <div>
+                <div class="stat-card__num">0.5s</div>
+                <div class="stat-card__label">Visual hook speed</div>
+              </div>
+            </article>
+
+            <article class="stat-card stat-card--glass">
+              <div class="stat-card__top">
+                <span class="stat-card__tagline">Built for fast upload schedules</span>
+                <svg class="stat-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <div class="stat-card__num">24h</div>
+                <div class="stat-card__label">Average turnaround</div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Center Clear Frame Window (keeps live scroll-zoom background 100% unobstructed) -->
+        <div class="hero__center-spacer">
+          <span class="hero__hi">Hi, I am Akshat</span>
+          <span class="hero__scroll-hint">Scroll to zoom</span>
+        </div>
+
+        <!-- Right Column -->
+        <div class="hero__right">
+          <h1 class="hero__title">
+            HIGH-CTR<br />
+            <span class="line-dim">THUMBNAIL</span><br />
+            STUDIO
+          </h1>
+
+          <p class="hero__right-desc">
+            Built for creators, podcasts, and brands that want more clicks without cheap clickbait.
+          </p>
+
+          <!-- Partner & Growth Glass Card -->
+          <article class="growth-card">
+            <div class="growth-card__top">
+              <h3 class="growth-card__title">Your Partner in<br />Channel Growth</h3>
+              <button class="growth-card__arrow" type="button" data-open-project aria-label="Get a free concept">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+
+            <p class="growth-card__copy">
+              Every thumbnail is engineered for mobile readability, curiosity gap, and A/B test readiness.
+            </p>
+
+            <div class="growth-card__bottom">
+              <div class="avatar-stack" aria-hidden="true">
+                <span class="avatar-stack__item" style="background:#ff4d00;">US</span>
+                <span class="avatar-stack__item" style="background:#2d2622;">UK</span>
+                <span class="avatar-stack__item" style="background:#8c0d03;">EU</span>
+                <span class="avatar-stack__item" style="background:#d9621f;">YT</span>
+              </div>
+              <span class="avatar-pill">US · UK · EU</span>
+            </div>
+
+            <div class="growth-card__tags">
+              <span class="mini-pill">Free Audit</span>
+              <span class="mini-pill">24h Response</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Monumental Bottom Wordmark -->
+      <div class="hero__watermark" id="hero-watermark" aria-hidden="true">THUMBNAILS</div>
+    </section>
+
+    <!-- ================= PARTNERS & DISCIPLINES BAR (Screenshot 2) ================= -->
+    <section class="partners-bar" aria-label="Partners and capabilities">
+      <div class="container partners-bar__inner">
+        <div class="partners-bar__left">
+          <span class="partners-bar__label">Niches &amp; Channels</span>
+          <div class="niche-tags">
+            <span class="niche-tag">Podcasts</span>
+            <span class="niche-tag">Real Estate</span>
+            <span class="niche-tag">Business</span>
+            <span class="niche-tag">Finance</span>
+            <span class="niche-tag">Documentaries</span>
+          </div>
+        </div>
+
+        <div class="discipline-pills" role="tablist" aria-label="Core disciplines">
+          <span class="discipline-pill__icon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" stroke-linecap="round" />
+            </svg>
+          </span>
+          <button class="discipline-pill is-active" type="button" data-service-target="branding">Branding</button>
+          <button class="discipline-pill" type="button" data-service-target="uiux">UI / UX</button>
+          <button class="discipline-pill" type="button" data-service-target="webdesign">Website Design</button>
+          <button class="discipline-pill" type="button" data-service-target="growth">Business Development</button>
+          <button class="discipline-pill" type="button" data-service-target="ads">Ads Campaign</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MARQUEE RIBBON ================= -->
+    <div class="marquee-band" aria-label="Studio highlights">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item">HIGH-CTR PACKAGING</span>
+          <span class="marquee-plus" aria-hidden="true">+</span>
+          <span class="marquee-item">A/B TEST READY</span>
+          <span class="marquee-plus" aria-hidden="true">+</span>
+          <span class="marquee-item">MOBILE-FIRST DESIGN</span>
+          <span class="marquee-plus" aria-hidden="true">+</span>
+          <span class="marquee-item">VIEWER PSYCHOLOGY</span>
+          <span class="marquee-plus" aria-hidden="true">+</span>
+          <span class="marquee-item">24H TURNAROUND</span>
+          <span class="marquee-plus" aria-hidden="true">+</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item">HIGH-CTR PACKAGING</span>
+          <span class="marquee-plus">+</span>
+          <span class="marquee-item">A/B TEST READY</span>
+          <span class="marquee-plus">+</span>
+          <span class="marquee-item">MOBILE-FIRST DESIGN</span>
+          <span class="marquee-plus">+</span>
+          <span class="marquee-item">VIEWER PSYCHOLOGY</span>
+          <span class="marquee-plus">+</span>
+          <span class="marquee-item">24H TURNAROUND</span>
+          <span class="marquee-plus">+</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ABOUT ME ================= -->
+    <section class="section section--glass" id="about">
+      <div class="container">
+        <div class="about-grid reveal">
+          <div class="about-meta">
+            <span class="eyebrow eyebrow--plus">About Me</span>
+            <span class="about-meta__index">01 / PROFILE</span>
+          </div>
+
+          <div>
+            <p class="about-copy">
+              Hey there, I’m <strong>Akshat</strong> — a YouTube thumbnail designer and packaging strategist. I bridge the gap between <span class="highlight">viewer psychology</span> and bold visual execution. I don’t just make thumbnails that look pretty; I build <span class="highlight">click-worthy packaging</span> designed to stop the scroll and scale your views.
+            </p>
+
+            <div class="about-actions">
+              <button class="btn btn--orange" type="button" data-open-project>
+                <span>Get a Free Concept</span>
+                <span class="btn__circle" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </button>
+              <a href="#works" class="btn-link">View My Work ↘</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Niche Tags Strip -->
+        <div class="client-strip client-strip--niches reveal" aria-label="Content niches">
+          <span class="niche-tag niche-tag--lg">Podcasts</span>
+          <span class="niche-tag niche-tag--lg">Real Estate</span>
+          <span class="niche-tag niche-tag--lg">Business</span>
+          <span class="niche-tag niche-tag--lg">Finance</span>
+          <span class="niche-tag niche-tag--lg">Documentaries</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SELECTED WORK: YOUTUBE THUMBNAILS WITH BEFORE/AFTER ================= -->
+    <section class="section section--glass" id="works">
+      <div class="container">
+        <div class="projects-header reveal">
+          <div>
+            <span class="eyebrow eyebrow--plus">Selected Packaging · Best Work First</span>
+            <h2 class="section-heading" style="margin-top: 10px;">Before &amp; After Thumbnail Case Studies</h2>
+            <p class="works-subtitle">Drag any divider (or click expand) to compare raw concepts and ungraded frames against the final high-CTR packaging.</p>
+          </div>
+
+          <div class="works-filters" role="tablist" aria-label="Filter thumbnail works">
+            <button class="filter-pill is-active" type="button" data-filter="all">All (14)</button>
+            <button class="filter-pill" type="button" data-filter="documentary">Documentary</button>
+            <button class="filter-pill" type="button" data-filter="finance">Finance</button>
+            <button class="filter-pill" type="button" data-filter="podcast">Podcast</button>
+            <button class="filter-pill" type="button" data-filter="comparison">Comparison</button>
+            <button class="filter-pill" type="button" data-filter="breakdown">Breakdown</button>
+          </div>
+        </div>
+
+        <div class="thumb-grid" id="thumb-grid">
+          <!-- Populated dynamically from ranked portfolio array in script.js -->
+        </div>
+
+        <!-- Full Production Breakdown Sheet Showcase -->
+        <div class="breakdown-showcase reveal">
+          <div class="breakdown-showcase__copy">
+            <span class="eyebrow eyebrow--plus">Behind The Packaging</span>
+            <h3 class="breakdown-showcase__title">From Sketch Concept to Final High-CTR Thumbnail</h3>
+            <p class="breakdown-showcase__desc">
+              Every project follows a proven pipeline: psychological hook sketch, custom background plate, skin &amp; rim-light cleanup, mobile-first typography, and A/B test delivery.
+            </p>
+            <div class="breakdown-showcase__steps">
+              <span>01 Concept Sketch</span>
+              <span>02 Background Plate</span>
+              <span>03 Subject Cleanup</span>
+              <span>04 Final Grade</span>
+            </div>
+            <button class="btn btn--orange" type="button" data-open-project style="align-self: flex-start; margin-top: 8px;">
+              <span>Get a Free Concept</span>
+              <span class="btn__circle" aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <div class="breakdown-showcase__media">
+            <img src="./assets/thumbnails/who-wins-breakdown-sheet.jpg" alt="Full production breakdown sheet from Concept sketch to Final Design" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATEMENT & CONTACT (Over final zoomed-in eyes) ================= -->
+    <section class="statement-section" id="contact">
+      <div class="container statement-center reveal">
+        <span class="eyebrow"><span class="eyebrow__dot"></span>Final Frame · Precision Craft</span>
+        <h2 class="statement-heading" style="margin-top: 18px;">
+          I strive to pay attention<br />to the <span class="accent">smallest details</span>
+        </h2>
+        <p class="statement-sub">
+          Ready to turn your next upload into a scroll-stopping hit? Send me your channel link and I’ll reply within 24 hours with a custom concept idea.
+        </p>
+        <div class="statement-actions">
+          <button class="btn btn--orange" type="button" data-open-project>
+            <span>Send My Channel</span>
+            <span class="btn__circle" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </button>
+          <a href="mailto:akshatverma079@gmail.com" class="btn-link">akshatverma079@gmail.com ↗</a>
+        </div>
+      </div>
+
+      <div class="container">
+        <footer class="site-footer">
+          <span class="footer__status">
+            <span class="eyebrow__dot"></span>
+            Available for select YouTube creators
+          </span>
+          <div class="footer__links">
+            <a href="#about">About</a>
+            <a href="#works">Works</a>
+            <button class="back-to-top" type="button" id="back-to-top">Back to top ↑</button>
+          </div>
+          <span>© 2026 AKSHAT VISUALS</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Detail Lightbox Modal (Interactive Before/After Slider) -->
+  <div class="modal" id="project-detail-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal__dialog modal__dialog--wide">
+      <button class="modal__close" type="button" data-close-modal aria-label="Close modal">✕</button>
+      <span class="eyebrow eyebrow--plus" id="detail-tag">Case Study</span>
+      <h3 class="modal__title" id="detail-title">Project Title</h3>
+
+      <div class="ba-slider ba-slider--modal" id="modal-ba-slider" style="--split: 50%; margin-top: 18px;">
+        <img class="ba-slider__img ba-slider__img--after" id="modal-ba-after" alt="Final thumbnail design" />
+        <img class="ba-slider__img ba-slider__img--before" id="modal-ba-before" alt="Before comparison frame" />
+        <span class="ba-badge ba-badge--before" id="modal-label-before">BEFORE</span>
+        <span class="ba-badge ba-badge--after" id="modal-label-after">AFTER</span>
+        <div class="ba-handle" aria-hidden="true">
+          <div class="ba-handle__line"></div>
+          <div class="ba-handle__knob">◄ ►</div>
+        </div>
+      </div>
+
+      <p class="modal__desc" id="detail-desc">Project overview description.</p>
+      <dl class="modal-meta-list modal-meta-list--three">
+        <div>
+          <dt>Niche</dt>
+          <dd id="detail-client">—</dd>
+        </div>
+        <div>
+          <dt>Comparison Type</dt>
+          <dd id="detail-impact">—</dd>
+        </div>
+        <div>
+          <dt>Deliverable</dt>
+          <dd id="detail-deliverable">—</dd>
+        </div>
+      </dl>
+      <div style="margin-top: 22px; display: flex; gap: 14px; align-items: center;">
+        <button class="btn btn--orange" type="button" id="detail-book-btn">
+          <span>Request Similar Packaging</span>
+          <span class="btn__circle" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Start a Project Form Modal -->
+  <div class="modal" id="contact-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+    <div class="modal__dialog">
+      <button class="modal__close" type="button" data-close-modal aria-label="Close modal">✕</button>
+      <span class="eyebrow eyebrow--plus">New Inquiry</span>
+      <h3 class="modal__title" id="contact-title">Start a Project</h3>
+      <p class="modal__desc">Share a quick brief and receive a tailored response within 24 hours.</p>
+
+      <form class="project-form" id="project-form">
+        <div class="form-field">
+          <label for="f-name">Your Name</label>
+          <input id="f-name" name="name" type="text" placeholder="Alex Rivera" required />
+        </div>
+        <div class="form-field">
+          <label for="f-email">Email Address</label>
+          <input id="f-email" name="email" type="email" placeholder="alex@company.com" required />
+        </div>
+        <div class="form-field">
+          <label for="f-service">Focus Area</label>
+          <select id="f-service" name="service">
+            <option value="Branding System">Creative Branding System</option>
+            <option value="UI/UX Design">UI / UX Design</option>
+            <option value="Website Design">Website Design &amp; Build</option>
+            <option value="Business Development">Business Development</option>
+            <option value="Ads Campaign">Ads Campaign Creative</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="f-brief">Project Brief</label>
+          <textarea id="f-brief" name="brief" rows="3" placeholder="Tell me about your goals, timeline, and budget range..."></textarea>
+        </div>
+        <button class="btn btn--orange" type="submit" style="align-self: flex-start; margin-top: 6px;">
+          <span>Send Inquiry</span>
+          <span class="btn__circle" aria-hidden="true">↗</span>
+        </button>
+      </form>
+
+      <div class="form-success" id="form-success" hidden>
+        <h4 style="font-family:var(--font-display); font-size:1.6rem; text-transform:uppercase;">Brief Received</h4>
+        <p style="font-size:0.86rem; color:var(--text-soft); margin-top:8px;">
+          Thanks! Your inquiry is captured and I'll reply with availability within 24 hours.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
