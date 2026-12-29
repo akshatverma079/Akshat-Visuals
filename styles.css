@@ -70,7 +70,7 @@ body {
   min-height: 100vh;
   background-color: var(--bg-obsidian);
   overflow-x: clip;
-  /* overscroll-behavior-y: none; /*
+  /* overscroll-behavior-y: none; */
 }
 
 body.menu-open,
