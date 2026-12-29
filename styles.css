@@ -60,7 +60,7 @@ html {
   color: var(--text-white);
   font-family: var(--font-sans);
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -69,8 +69,8 @@ body {
   position: relative;
   min-height: 100vh;
   background-color: var(--bg-obsidian);
-  overflow-x: hidden;
-  overscroll-behavior-y: none;
+  overflow-x: clip;
+  /* overscroll-behavior-y: none; /*
 }
 
 body.menu-open,
